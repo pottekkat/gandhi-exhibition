@@ -15,8 +15,7 @@ caches:
 params:
   description: A photo exhibition retracing Mahatma Gandhi's travels from 1946 to 1948, with captions in English and Malayalam.
   mainSite: https://youicouldnotsavewalkwithme.org/
-  heroImage: brand/opening.jpg
-  heroAlt: Archival photograph of Gandhiji walking with a group of companions
+  shareImage: brand/opening.jpg
   links:
     - { name: Exhibitions, url: "https://youicouldnotsavewalkwithme.org/exhibitions/kochi-exhibition/" }
     - { name: "Artists & curators", url: "https://youicouldnotsavewalkwithme.org/artists-and-curators/" }

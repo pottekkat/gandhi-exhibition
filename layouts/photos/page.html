@@ -1,10 +1,10 @@
 {{ define "main" }}
 {{- $all := .CurrentSection.Pages.ByWeight }}
-{{- $prev := $all.Prev . }}{{ $next := $all.Next . }}
+{{- /* In Hugo, "Next" is the page before this one in the list */ -}}
+{{- $prev := $all.Next . }}{{ $next := $all.Prev . }}
 {{- $img := resources.Get (printf "photos/%s" .Params.image) }}
 <header class="bar">
-  <a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
-  <a href="{{ site.Home.RelPermalink }}#{{ path.Base .Path }}">All photographs</a>
+  <a href="{{ site.Home.RelPermalink }}#{{ path.Base .Path }}">{{ partial "arrow.html" }}All photographs</a>
   <a href="{{ "scan/" | relURL }}">{{ partial "camera.html" }}Scan</a>
 </header>
 <main id="main" class="photo">

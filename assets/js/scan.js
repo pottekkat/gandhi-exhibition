@@ -58,18 +58,17 @@ function fail(title, text) {
 
 // The open caption lives in the address, so the phone's Back button closes it
 function render() {
-  const id = decodeURIComponent(location.hash.slice(1));
-  const photo = id && captions && Object.values(captions).find(p => p.id === id);
+  const id = location.hash.slice(1);
+  const [image, photo] = Object.entries(captions ?? {}).find(([, p]) => p.id === id) ?? [];
   if (!photo) {
     sheet.hidden = true;
     if (main.dataset.state === 'result') stream ? scan() : begin();
     return;
   }
+  shown = image;
   const img = sheet.querySelector('img');
   img.removeAttribute('src');
   img.width = photo.w; img.height = photo.h; img.src = photo.src;
-  sheet.querySelector('.shot').href = sheet.querySelector('.large').href = photo.url;
-  sheet.querySelector('.shot').setAttribute('aria-label', 'View large');
   sheet.querySelector('.en').textContent = photo.en;
   sheet.querySelector('.ml').textContent = photo.ml;
   sheet.querySelector('.ml').hidden = !photo.ml;
@@ -83,12 +82,13 @@ function render() {
 
 function found(image) {
   navigator.vibrate?.(40);
-  shown = image;
   history.pushState({ sheet: true }, '', '#' + captions[image].id);
   render();
 }
 
 function again() {
+  if (sheet.hidden) return; // a second tap must not go back twice
+  sheet.hidden = true;
   if (history.state?.sheet) return history.back();
   history.replaceState(null, '', location.pathname);
   render();
@@ -175,20 +175,22 @@ file.addEventListener('change', async () => {
   const [h, p] = [problem.querySelector('h2'), problem.querySelector('p')];
   h.textContent = 'Looking'; p.textContent = '';
   try {
-    await ready;
+    await ready.catch(() => { load(); return ready; }); // try again if it did not load
     const img = await createImageBitmap(f), w = img.width, H = img.height;
     for (const c of [1, .7, .5]) {
       const image = await recognise(img, w * (1 - c) / 2, H * (1 - c) / 2, w * c, H * c, true);
       if (image) return found(image);
     }
     h.textContent = 'No match'; p.textContent = 'Take the picture closer, with one photograph filling the screen and no glare.';
-  } catch { h.textContent = 'That did not work'; p.textContent = 'Check your connection and try again.'; }
+  } catch { h.textContent = 'That did not work'; p.textContent = 'Check your connection, then take another picture.'; }
 });
 
 // ---- start ----
 $('#start').addEventListener('click', begin);
 $('#retry').addEventListener('click', () => { ready.catch(load).then(begin); });
 $('#again').addEventListener('click', again);
+$('.dismiss').addEventListener('click', again);
+main.addEventListener('click', e => { if (!sheet.hidden && !e.target.closest('.sheet, .close')) again(); }); // tap beside the caption
 addEventListener('popstate', render);
 addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden) again(); });
 document.addEventListener('visibilitychange', () => {

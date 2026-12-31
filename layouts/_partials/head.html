@@ -1,6 +1,6 @@
 {{- $title := site.Title }}{{ if not .IsHome }}{{ $title = printf "%s | %s" .Title site.Title }}{{ end -}}
 {{- $desc := .Params.en | default site.Params.description | truncate 200 -}}
-{{- $share := resources.Get site.Params.heroImage }}{{ with .Params.image }}{{ $share = resources.Get (printf "photos/%s" .) }}{{ end -}}
+{{- $share := resources.Get site.Params.shareImage }}{{ with .Params.image }}{{ $share = resources.Get (printf "photos/%s" .) }}{{ end -}}
 {{- $share = $share.Fit "1200x1200 jpeg q80" -}}
 {{- $logo := resources.Get "brand/walking-figure.jpg" -}}
 {{- $css := resources.Get "css/main.css" | minify | fingerprint -}}
