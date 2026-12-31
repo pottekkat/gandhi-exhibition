@@ -14,14 +14,14 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 400 1.0625rem/1.6 Hind, system-ui, sans-serif;
+  font: 400 1.0625rem/1.6 "Mona Sans", system-ui, sans-serif;
 }
 img { display: block; max-width: 100%; height: auto; }
-h1, h2 { margin: 0; font: 400 clamp(2rem, 4vw, 3rem)/1.1 "DM Serif Display", Georgia, serif; text-wrap: balance; }
+h1, h2 { margin: 0; font: 400 clamp(2rem, 4vw, 3rem)/1.1 Domine, Georgia, serif; text-wrap: balance; }
 a { color: var(--gold); text-underline-offset: .2em; }
 a:hover { color: var(--text); }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-[lang=ml] { font-family: "Noto Sans Malayalam", "Malayalam Sangam MN", "Nirmala UI", Manjari, sans-serif; line-height: 1.8; }
+[lang=ml] { font-family: "Noto Sans Malayalam", "Mona Sans", "Malayalam Sangam MN", "Nirmala UI", Manjari, sans-serif; line-height: 1.8; }
 
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .skip { position: absolute; left: -999px; z-index: 1; padding: 12px 16px; background: var(--text); color: var(--bg); }
@@ -74,7 +74,7 @@ a:hover { color: var(--text); }
   border-radius: 26px;
   background: var(--text);
   color: var(--bg);
-  font: 600 1.0625rem/1 Hind, system-ui, sans-serif;
+  font: 600 1.0625rem/1 "Mona Sans", system-ui, sans-serif;
   text-decoration: none;
   cursor: pointer;
 }

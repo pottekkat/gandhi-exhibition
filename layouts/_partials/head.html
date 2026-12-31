@@ -8,12 +8,12 @@
   <meta name="description" content="{{ $desc }}">
   <meta name="theme-color" content="#191718">
   <link rel="canonical" href="{{ .Permalink }}">
-  <link rel="preload" href="{{ "fonts/hind-400.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{{ "fonts/dm-serif-display-400.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ "fonts/mona-sans.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ "fonts/noto-sans-malayalam-400.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   <style>
-    @font-face{font-family:"DM Serif Display";src:url({{ "fonts/dm-serif-display-400.woff2" | relURL }}) format("woff2");font-display:swap}
-    @font-face{font-family:Hind;font-weight:400;src:url({{ "fonts/hind-400.woff2" | relURL }}) format("woff2");font-display:swap}
-    @font-face{font-family:Hind;font-weight:600;src:url({{ "fonts/hind-600.woff2" | relURL }}) format("woff2");font-display:swap}
+    @font-face{font-family:Domine;src:url({{ "fonts/domine-400.woff2" | relURL }}) format("woff2");font-display:swap}
+    @font-face{font-family:"Mona Sans";font-weight:400 600;src:url({{ "fonts/mona-sans.woff2" | relURL }}) format("woff2");font-display:swap}
+    @font-face{font-family:"Noto Sans Malayalam";src:url({{ "fonts/noto-sans-malayalam-400.woff2" | relURL }}) format("woff2");font-display:swap;unicode-range:U+0D00-0D7F,U+200C-200D,U+25CC}
   </style>
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ ($logo.Resize "32x32 png").RelPermalink }}">
