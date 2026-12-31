@@ -1,0 +1,5 @@
+<footer>
+  {{ $logo := (resources.Get "brand/walking-figure.jpg").Resize "160x160 webp" }}
+  <a href="{{ site.Params.mainSite }}"><img src="{{ $logo.RelPermalink }}" width="80" height="80" alt="You I could not save, walk with me: main site" loading="lazy"></a>
+  <nav aria-label="Main site">{{ range site.Params.links }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}</nav>
+</footer>

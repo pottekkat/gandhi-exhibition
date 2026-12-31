@@ -1,0 +1,51 @@
+{{ define "main" }}
+{{- $index := resources.Get "scan/photos.bin" }}{{ $wasm := resources.Get "scan/nearest.wasm" }}
+{{- if not (and $index $wasm) }}{{ errorf "The scanner's photo index is missing. Run: npm run index" }}{{ end }}
+{{- /* One entry per image. Where an image hangs twice, use the fuller caption. */ -}}
+{{- $photos := dict }}
+{{- range (site.GetPage "/photos").Pages.ByWeight }}
+  {{- $text := printf "%s%s" .Params.en .Params.ml }}
+  {{- $old := index $photos .Params.image }}
+  {{- if or (not $old) (gt (len $text) (len (printf "%s%s" $old.en $old.ml))) }}
+    {{- $img := resources.Get (printf "photos/%s" .Params.image) }}
+    {{- $small := $img.Resize (printf "%dx webp" (int (math.Min 800 $img.Width))) }}
+    {{- $photos = merge $photos (dict .Params.image (dict "id" (path.Base .Path) "url" .RelPermalink "en" .Params.en "ml" (.Params.ml | default "") "src" $small.RelPermalink "w" $small.Width "h" $small.Height)) }}
+  {{- end }}
+{{- end }}
+{{- $captions := $photos | jsonify | resources.FromString "scan/captions.json" | fingerprint }}
+{{- $worker := resources.Get "js/scan-worker.js" | js.Build (dict "minify" true "target" "es2020") | fingerprint }}
+{{- $script := resources.Get "js/scan.js" | js.Build (dict "minify" true "target" "es2020") | fingerprint }}
+<main id="main" class="scanner" data-state="intro" data-worker="{{ $worker.RelPermalink }}" data-index="{{ ($index | fingerprint).RelPermalink }}" data-wasm="{{ ($wasm | fingerprint).RelPermalink }}" data-captions="{{ $captions.RelPermalink }}">
+  <video playsinline muted autoplay aria-hidden="true"></video>
+  <div class="aim" aria-hidden="true"></div>
+  <a class="close" href="{{ site.Home.RelPermalink }}">All photographs</a>
+  <p class="status" role="status"></p>
+
+  <section class="intro start">
+    <h1>{{ .Params.heading }}</h1>
+    {{ .Content }}
+    <button type="button" class="button" id="start">{{ partial "camera.html" }}{{ .Params.button }}</button>
+  </section>
+
+  <section class="intro problem">
+    <h2></h2>
+    <p></p>
+    <label class="button">{{ partial "camera.html" }}Take a picture instead<input type="file" accept="image/*" capture="environment" class="hidden"></label>
+    <button type="button" class="plain" id="retry">Try the camera again</button>
+  </section>
+
+  <section class="sheet" tabindex="-1" aria-label="Photograph found" hidden>
+    <div class="body">
+      <a class="shot"><img alt=""></a>
+      <p class="en"></p>
+      <p class="ml" lang="ml"></p>
+    </div>
+    <div class="actions">
+      <button type="button" class="button" id="again">{{ partial "camera.html" }}Scan another</button>
+      <a class="large">View large</a>
+    </div>
+  </section>
+</main>
+<noscript><p class="intro">The scanner needs JavaScript. <a href="{{ site.Home.RelPermalink }}">See all photographs</a></p></noscript>
+<script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
+{{ end }}

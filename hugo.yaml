@@ -1,0 +1,26 @@
+baseURL: https://pottekkat.github.io/gandhi-exhibition/
+locale: en
+title: You I could not save, walk with me
+disableKinds: [taxonomy, term, rss]
+enableRobotsTXT: true
+minify:
+  minifyOutput: true
+imaging:
+  webp:
+    quality: 76
+caches:
+  images:
+    dir: :resourceDir/_gen
+    maxAge: -1
+params:
+  description: A photo exhibition retracing Mahatma Gandhi's travels from 1946 to 1948, with captions in English and Malayalam.
+  mainSite: https://youicouldnotsavewalkwithme.org/
+  heroImage: brand/opening.jpg
+  heroAlt: Archival photograph of Gandhiji walking with a group of companions
+  links:
+    - { name: Exhibitions, url: "https://youicouldnotsavewalkwithme.org/exhibitions/kochi-exhibition/" }
+    - { name: "Artists & curators", url: "https://youicouldnotsavewalkwithme.org/artists-and-curators/" }
+    - { name: Contact, url: "https://youicouldnotsavewalkwithme.org/contact/" }
+    - { name: Instagram, url: "https://www.instagram.com/youicouldnotsavewalkwithme/" }
+    - { name: Facebook, url: "https://www.facebook.com/p/You-I-could-not-save-Walk-with-me-61572457431005/" }
+    - { name: YouTube, url: "https://www.youtube.com/@YouIcouldnotsaveWalkwithme" }

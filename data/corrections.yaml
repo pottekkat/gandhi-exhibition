@@ -1,0 +1,30 @@
+# Spelling fixes applied to the English captions when the site is built, in this
+# order. Better still, fix the Google Sheet; a line here then has no effect.
+- { from: "charkka", to: "charkha" }
+- { from: "charka ", to: "charkha " }
+- { from: "Kasturbha", to: "Kasturba" }
+- { from: "at Pune in 1944", to: "at Pune" }
+- { from: "Durgah as was repaired", to: "Durgah was repaired" }
+- { from: "Durgah", to: "Dargah" }
+- { from: "festical", to: "festival" }
+- { from: "Dehi.", to: "Delhi." }
+- { from: "prayer metings", to: "prayer meetings" }
+- { from: "last last", to: "last" }
+- { from: "This important is in", to: "This important building is in" }
+- { from: "Noakjali", to: "Noakhali" }
+- { from: "Musuem", to: "Museum" }
+- { from: "Gadhiji", to: "Gandhiji" }
+- { from: "oposition", to: "opposition" }
+- { from: "instited", to: "insisted" }
+- { from: "Satyanrayanaji", to: "Satyanarayanaji" }
+- { from: "Thakkur", to: "Thakur" }
+- { from: "masssacred", to: "massacred" }
+- { from: "with this family", to: "with his family" }
+- { from: "correspondence..", to: "correspondence." }
+- { from: "beng committed", to: "being committed" }
+- { from: "muslim", to: "Muslim" }
+- { from: "Janaury", to: "January" }
+- { from: "the day of India became", to: "the day India became" }
+- { from: "destructon", to: "destruction" }
+- { from: "Gandhij's", to: "Gandhiji's" }
+- { from: "Pandit,in", to: "Pandit, in" }

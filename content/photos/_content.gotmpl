@@ -1,0 +1,40 @@
+{{- /* Makes one page per row of assets/photos.csv, in sheet order. Run "npm run sync" to update that file. */ -}}
+{{- $rows := resources.Get "photos.csv" | transform.Unmarshal (dict "targetType" "map") }}
+{{- $photos := slice }}{{ $sharing := newScratch }}
+{{- range $rows }}
+  {{- $link := findRESubmatch `/d/([\w-]+)|[?&]id=([\w-]+)` .file_id 1 }}
+  {{- if not $link }}{{ continue }}{{ end }}
+  {{- $id := or (index $link 0 1) (index $link 0 2) }}
+  {{- $en := .english_description | replaceRE `\s+` " " | strings.TrimSpace }}
+  {{- $ml := .malayalam_description | replaceRE `\s+` " " | strings.TrimSpace }}
+  {{- range hugo.Data.corrections }}{{ $en = replace $en .from .to }}{{ end }}
+  {{- if and $en (not (findRE `[.!?]$` $en)) }}{{ $en = printf "%s." $en }}{{ end }}
+
+  {{- /* Title: the first sentence. "Dr." and "no." do not end one. */ -}}
+  {{- $title := replaceRE `\b(Dr|no)\. ` "$1.~" $en | replaceRE `[.;] .*$` "" }}
+  {{- $title = strings.TrimSuffix "." (replace $title ".~" ". ") | default "Photograph" }}
+
+  {{- /* Address: a few words of the title */ -}}
+  {{- $words := slice }}
+  {{- range split (replaceRE `[^a-z0-9 ]` "" (replace (lower $title) "-" " ")) " " }}
+    {{- if and . (not (in (slice "a" "an" "the" "of" "in" "at" "on" "to" "for" "and" "was" "is" "that" "by" "with" "who" "which" "were" "from" "his" "her" "s" "this" "gandhiji" "gandhijis") .)) }}{{ $words = $words | append . }}{{ end }}
+  {{- end }}
+  {{- $name := delimit (first 5 $words) "-" | default "gandhiji" }}
+  {{- $sharing.Add $name 1 }}
+  {{- $photos = $photos | append (dict "drive" $id "name" $name "title" $title "en" $en "ml" $ml) }}
+{{- end }}
+
+{{- $used := newScratch }}
+{{- range $i, $p := $photos }}
+  {{- /* Photos that share a name get a code from the photo itself, so links survive rearranging */ -}}
+  {{- $path := $p.name }}
+  {{- if gt ($sharing.Get $p.name) 1 }}{{ $path = printf "%s-%s" $p.name (substr (md5 $p.drive) 0 4) }}{{ end }}
+  {{- $used.Add $path 1 }}{{ $times := $used.Get $path }}
+  {{- if gt $times 1 }}{{ $path = printf "%s-%d" $path $times }}{{ end }}
+  {{- $.AddPage (dict
+    "path" $path
+    "title" $p.title
+    "weight" (add $i 1)
+    "params" (dict "image" (printf "%s.jpg" $p.drive) "en" $p.en "ml" $p.ml)
+  ) }}
+{{- end }}

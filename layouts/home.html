@@ -1,0 +1,30 @@
+{{ define "main" }}
+{{- $photos := (site.GetPage "/photos").Pages.ByWeight }}
+<header class="hero">
+  <div class="panel">
+    <h1>{{ with resources.Get "brand/wordmark.svg" }}<img src="{{ (. | minify | fingerprint).RelPermalink }}" width="400" height="700" alt="{{ site.Title }}">{{ end }}</h1>
+  </div>
+  {{ partial "picture.html" (dict "src" site.Params.heroImage "alt" site.Params.heroAlt "widths" (slice 800 1200 2000) "sizes" "(max-width: 760px) 100vw, 65vw" "eager" true) }}
+</header>
+<main id="main">
+  <div class="intro">
+    <h2>{{ .Params.heading }}</h2>
+    {{ .Content }}
+    <p><a href="{{ site.Params.mainSite }}">About the exhibition</a></p>
+  </div>
+  <a class="button scan-link" href="{{ "scan/" | relURL }}">{{ partial "camera.html" }}Scan a photograph</a>
+  <ol class="wall">
+    {{- range $photos }}
+    {{- $img := resources.Get (printf "photos/%s" .Params.image) }}
+    {{- $r := div (float $img.Width) $img.Height }}
+    <li id="{{ path.Base .Path }}" style="--r:{{ printf "%.3f" $r }}">
+      <a href="{{ .RelPermalink }}">
+        {{ partial "picture.html" (dict "src" (printf "photos/%s" .Params.image) "alt" "" "widths" (slice 400 800) "sizes" (printf "(max-width: 600px) %.0fvw, %.0fpx" (math.Min 92 (mul 46 $r)) (mul 320 $r))) }}
+        <span>{{ .Title }}</span>
+      </a>
+    </li>
+    {{- end }}
+  </ol>
+</main>
+{{ partial "footer.html" . }}
+{{ end }}

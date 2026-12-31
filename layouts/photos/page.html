@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{- $all := .CurrentSection.Pages.ByWeight }}
+{{- $prev := $all.Prev . }}{{ $next := $all.Next . }}
+{{- $img := resources.Get (printf "photos/%s" .Params.image) }}
+<header class="bar">
+  <a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+  <a href="{{ site.Home.RelPermalink }}#{{ path.Base .Path }}">All photographs</a>
+  <a href="{{ "scan/" | relURL }}">{{ partial "camera.html" }}Scan</a>
+</header>
+<main id="main" class="photo">
+  <figure style="--r:{{ printf "%.3f" (div (float $img.Width) $img.Height) }}">
+    <div class="frame">
+      {{ partial "picture.html" (dict "src" (printf "photos/%s" .Params.image) "alt" .Title "widths" (slice 800 1200 2000) "sizes" "(max-width: 900px) 100vw, 66vw" "eager" true) }}
+    </div>
+    <figcaption>
+      <nav aria-label="Photographs">
+        {{ with $prev }}<a rel="prev" href="{{ .RelPermalink }}">Previous</a>{{ else }}<span></span>{{ end }}
+        <span>{{ .Weight }} of {{ len $all }}</span>
+        {{ with $next }}<a rel="next" href="{{ .RelPermalink }}">Next</a>{{ else }}<span></span>{{ end }}
+      </nav>
+      <h1 class="hidden">{{ .Title }}</h1>
+      <p class="en">{{ .Params.en }}</p>
+      {{ with .Params.ml }}<p class="ml" lang="ml">{{ . }}</p>{{ end }}
+    </figcaption>
+  </figure>
+</main>
+{{- with $next }}
+<script type="speculationrules">{"prerender":[{"urls":[{{ .RelPermalink | jsonify | safeJS }}],"eagerness":"eager"}]}</script>
+{{- end }}
+{{- with resources.Get "js/photo.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}
+{{ end }}
