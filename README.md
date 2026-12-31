@@ -11,7 +11,7 @@ A static site built with [Hugo](https://gohugo.io/).
 | Captions, and the order of the photographs | the Google Sheet, then `npm run sync` |
 | Which event the site shows | `config.sheet` in `package.json` |
 | Spelling fixes to the English captions | `data/corrections.yaml` |
-| Introduction and scanner text | `content/_index.md`, `content/scan.md` |
+| Home page heading and scanner text | `content/_index.md`, `content/scan.md` |
 | Site title, description, footer links, opening photograph | `hugo.yaml` |
 | Layout and styles | `layouts/`, `assets/css/main.css` |
 

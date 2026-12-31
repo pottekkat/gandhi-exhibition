@@ -7,11 +7,7 @@
   {{ partial "picture.html" (dict "src" site.Params.heroImage "alt" site.Params.heroAlt "widths" (slice 800 1200 2000) "sizes" "(max-width: 760px) 100vw, 65vw" "eager" true) }}
 </header>
 <main id="main">
-  <div class="intro">
-    <h2>{{ .Params.heading }}</h2>
-    {{ .Content }}
-    <p><a href="{{ site.Params.mainSite }}">About the exhibition</a></p>
-  </div>
+  <h2 class="intro">{{ .Params.heading }}</h2>
   <a class="button scan-link" href="{{ "scan/" | relURL }}">{{ partial "camera.html" }}Scan a photograph</a>
   <ol class="wall">
     {{- range $photos }}
