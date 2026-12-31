@@ -20,6 +20,6 @@ params:
     - { name: Exhibitions, url: "https://youicouldnotsavewalkwithme.org/exhibitions/kochi-exhibition/" }
     - { name: "Artists & curators", url: "https://youicouldnotsavewalkwithme.org/artists-and-curators/" }
     - { name: Contact, url: "https://youicouldnotsavewalkwithme.org/contact/" }
-    - { name: Instagram, url: "https://www.instagram.com/youicouldnotsavewalkwithme/" }
-    - { name: Facebook, url: "https://www.facebook.com/p/You-I-could-not-save-Walk-with-me-61572457431005/" }
-    - { name: YouTube, url: "https://www.youtube.com/@YouIcouldnotsaveWalkwithme" }
+    - { name: Instagram, icon: instagram, url: "https://www.instagram.com/youicouldnotsavewalkwithme/" }
+    - { name: Facebook, icon: facebook, url: "https://www.facebook.com/p/You-I-could-not-save-Walk-with-me-61572457431005/" }
+    - { name: YouTube, icon: youtube, url: "https://www.youtube.com/@YouIcouldnotsaveWalkwithme" }

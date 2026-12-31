@@ -186,8 +186,9 @@ figcaption nav a[rel=next] { justify-content: flex-end; }
 @keyframes rise { from { transform: translateY(100%); } }
 
 footer { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding: 32px var(--gutter) max(32px, env(safe-area-inset-bottom)); border-top: 1px solid #3a3536; }
-footer nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
+footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
 footer nav a { padding: 10px 0; text-decoration: none; }
+footer nav .icon { display: grid; place-items: center; min-width: 44px; height: 44px; margin-left: -12px; padding: 0; }
 
 @media (max-width: 900px) {
   .photo figure { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 0 0 40px; }
